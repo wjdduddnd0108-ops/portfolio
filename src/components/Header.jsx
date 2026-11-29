@@ -1,15 +1,13 @@
-import { profile } from '../data/profile.js'
+import { useLang } from '../i18n.jsx'
 
-const menu = [
-  { href: '#strengths', label: '역량' },
-  { href: '#skills', label: '기술' },
-  { href: '#projects', label: '프로젝트' },
-  { href: '#growth', label: '성장' },
-  { href: '#credentials', label: '자격 · 교육' },
-  { href: '#contact', label: '연락처' },
+const LANG_OPTIONS = [
+  { code: 'ko', label: 'KO' },
+  { code: 'en', label: 'EN' },
 ]
 
 export default function Header() {
+  const { lang, setLang, profile, t } = useLang()
+
   return (
     <header className="header">
       <div className="container header__inner">
@@ -17,13 +15,29 @@ export default function Header() {
           {profile.name}
           <span>Portfolio</span>
         </a>
-        <nav className="header__nav" aria-label="섹션 이동">
-          {menu.map((m) => (
+        <nav className="header__nav" aria-label={t.header.navLabel}>
+          {t.header.nav.map((m) => (
             <a key={m.href} href={m.href}>
               {m.label}
             </a>
           ))}
         </nav>
+        <div className="lang-toggle" role="group" aria-label={t.header.langLabel}>
+          {LANG_OPTIONS.map((o, i) => (
+            <span key={o.code} className="lang-toggle__item">
+              {i > 0 && <span className="lang-toggle__sep" aria-hidden="true">|</span>}
+              <button
+                type="button"
+                lang={o.code}
+                aria-pressed={lang === o.code}
+                className={`lang-toggle__btn ${lang === o.code ? 'lang-toggle__btn--active' : ''}`}
+                onClick={() => setLang(o.code)}
+              >
+                {o.label}
+              </button>
+            </span>
+          ))}
+        </div>
       </div>
     </header>
   )

@@ -9,9 +9,10 @@ import Growth from './components/Growth.jsx'
 import Credentials from './components/Credentials.jsx'
 import Contact from './components/Contact.jsx'
 import Lightbox from './components/Lightbox.jsx'
-import { projects } from './data/projects.js'
+import { useLang } from './i18n.jsx'
 
 export default function App() {
+  const { projects } = useLang()
   // 열려 있는 프로젝트 상세(모달)와 확대 이미지(라이트박스) 상태
   const [openProjectId, setOpenProjectId] = useState(null)
   const [lightbox, setLightbox] = useState(null) // { images: [], index: 0 }

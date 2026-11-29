@@ -1,9 +1,10 @@
 import Section from './Section.jsx'
-import { strengths } from '../data/profile.js'
+import { useLang } from '../i18n.jsx'
 
 export default function Strengths() {
+  const { strengths, t } = useLang()
   return (
-    <Section id="strengths" index="01" title="핵심 역량">
+    <Section id="strengths" index="01" title={t.sections.strengths}>
       <div className="strengths">
         {strengths.map((s, i) => (
           <article key={s.title} className="strength">

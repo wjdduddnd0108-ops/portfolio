@@ -1,8 +1,10 @@
 import Section from './Section.jsx'
+import { useLang } from '../i18n.jsx'
 
 export default function Projects({ projects, onOpen }) {
+  const { t } = useLang()
   return (
-    <Section id="projects" index="03" title="프로젝트" desc="카드를 누르면 설계, 트러블슈팅, 화면별 구현 내용을 볼 수 있습니다.">
+    <Section id="projects" index="03" title={t.sections.projects} desc={t.sections.projectsDesc}>
       <div className="projects">
         {projects.map((p) => (
           <button
@@ -12,14 +14,14 @@ export default function Projects({ projects, onOpen }) {
             onClick={() => onOpen(p.id)}
           >
             <div className="project-card__thumb">
-              <img src={p.cover} alt={`${p.name} 화면`} loading="lazy" />
+              <img src={p.cover} alt={t.card.coverAlt(p.name)} loading="lazy" />
               {p.highlight && <span className="badge badge--launch project-card__ribbon">{p.highlight}</span>}
             </div>
             <div className="project-card__body">
               <div className="project-card__meta">
                 <span className="badge">{p.label}</span>
                 <span>{p.period}</span>
-                <span>팀 {p.team}</span>
+                <span>{t.card.team(p.team)}</span>
               </div>
               <h3>
                 {p.name} <small>{p.subtitle}</small>
@@ -27,7 +29,7 @@ export default function Projects({ projects, onOpen }) {
               <p>{p.summary}</p>
               {p.facts && <p className="project-card__facts">{p.facts.join(' · ')}</p>}
               <p className="project-card__role">
-                <strong>담당</strong> {p.myRole}
+                <strong>{t.card.role}</strong> {p.myRole}
               </p>
               <ul className="chips chips--sm">
                 {p.stack.slice(0, 7).map((s) => (
@@ -37,7 +39,7 @@ export default function Projects({ projects, onOpen }) {
                 ))}
                 {p.stack.length > 7 && <li className="chip chip--more">+{p.stack.length - 7}</li>}
               </ul>
-              <span className="project-card__more">자세히 보기 →</span>
+              <span className="project-card__more">{t.card.more}</span>
             </div>
           </button>
         ))}

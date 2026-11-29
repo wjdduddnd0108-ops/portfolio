@@ -1,9 +1,10 @@
 import Section from './Section.jsx'
-import { skills } from '../data/profile.js'
+import { useLang } from '../i18n.jsx'
 
 export default function Skills() {
+  const { skills, t } = useLang()
   return (
-    <Section id="skills" index="02" title="기술 스택" tone="alt">
+    <Section id="skills" index="02" title={t.sections.skills} tone="alt">
       <div className="skills">
         {skills.map((g) => (
           <div key={g.group} className="skills__group">

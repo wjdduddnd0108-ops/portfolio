@@ -1,12 +1,13 @@
 import Section from './Section.jsx'
-import { certificates, education } from '../data/profile.js'
+import { useLang } from '../i18n.jsx'
 
 export default function Credentials() {
+  const { certificates, education, t } = useLang()
   return (
-    <Section id="credentials" index="05" title="자격증 · 교육">
+    <Section id="credentials" index="05" title={t.sections.credentials}>
       <div className="credentials">
         <div>
-          <h3 className="detail__label">자격증</h3>
+          <h3 className="detail__label">{t.sections.certificates}</h3>
           <ul className="timeline">
             {certificates.map((c) => (
               <li key={c.name}>
@@ -20,7 +21,7 @@ export default function Credentials() {
           </ul>
         </div>
         <div>
-          <h3 className="detail__label">교육 · 학력</h3>
+          <h3 className="detail__label">{t.sections.education}</h3>
           <ul className="timeline">
             {education.map((e) => (
               <li key={e.name}>

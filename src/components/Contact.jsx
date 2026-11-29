@@ -1,11 +1,12 @@
-import { profile } from '../data/profile.js'
+import { useLang } from '../i18n.jsx'
 
 export default function Contact() {
+  const { profile, t } = useLang()
   return (
     <footer className="contact" id="contact">
       <div className="container">
         <span className="section__index">06</span>
-        <h2 className="contact__title">사용자의 필요를 이해하고, 더 나은 서비스를 함께 만들어가겠습니다.</h2>
+        <h2 className="contact__title">{t.contact.title}</h2>
         <div className="contact__links">
           <a href={`mailto:${profile.email}`}>
             <span>Email</span>

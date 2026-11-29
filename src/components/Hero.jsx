@@ -1,6 +1,8 @@
-import { profile } from '../data/profile.js'
+import { useLang } from '../i18n.jsx'
 
 export default function Hero() {
+  const { profile, t } = useLang()
+
   return (
     <section className="hero" id="top">
       <div className="container hero__inner">
@@ -11,11 +13,14 @@ export default function Hero() {
           ))}
         </h1>
         <p className="hero__intro">
-          안녕하세요, <strong>{profile.name}</strong>입니다. {profile.intro}
+          {t.hero.greetingBefore}
+          <strong>{profile.name}</strong>
+          {t.hero.greetingAfter}
+          {profile.intro}
         </p>
         <div className="hero__actions">
           <a className="btn btn--primary" href="#projects">
-            프로젝트 보기
+            {t.hero.viewProjects}
           </a>
           <a className="btn btn--ghost" href={profile.github} target="_blank" rel="noreferrer">
             GitHub
@@ -25,11 +30,11 @@ export default function Hero() {
         <dl className="hero__facts">
           <div>
             <dt>Projects</dt>
-            <dd>프로젝트 3건 · 출시 앱 1개</dd>
+            <dd>{t.hero.projectsFact}</dd>
           </div>
           <div>
             <dt>Certificates</dt>
-            <dd>정보처리기사 · SQLD · ADsP</dd>
+            <dd>{t.hero.certificatesFact}</dd>
           </div>
           <div>
             <dt>Main Stack</dt>

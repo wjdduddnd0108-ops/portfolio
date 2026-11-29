@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
+import { useLang } from '../i18n.jsx'
 
 export default function Lightbox({ images, index, onChange, onClose }) {
+  const { t } = useLang()
   const hasMany = images.length > 1
   const prev = () => onChange((index - 1 + images.length) % images.length)
   const next = () => onChange((index + 1) % images.length)
@@ -16,17 +18,17 @@ export default function Lightbox({ images, index, onChange, onClose }) {
   })
 
   return (
-    <div className="lightbox" onClick={onClose} role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+    <div className="lightbox" onClick={onClose} role="dialog" aria-modal="true" aria-label={t.lightbox.label}>
       <img src={images[index]} alt="" onClick={(e) => e.stopPropagation()} />
-      <button type="button" className="lightbox__close" onClick={onClose} aria-label="닫기">
+      <button type="button" className="lightbox__close" onClick={onClose} aria-label={t.lightbox.close}>
         ✕
       </button>
       {hasMany && (
         <>
-          <button type="button" className="lightbox__nav lightbox__nav--prev" onClick={(e) => { e.stopPropagation(); prev() }} aria-label="이전 이미지">
+          <button type="button" className="lightbox__nav lightbox__nav--prev" onClick={(e) => { e.stopPropagation(); prev() }} aria-label={t.lightbox.prev}>
             ‹
           </button>
-          <button type="button" className="lightbox__nav lightbox__nav--next" onClick={(e) => { e.stopPropagation(); next() }} aria-label="다음 이미지">
+          <button type="button" className="lightbox__nav lightbox__nav--next" onClick={(e) => { e.stopPropagation(); next() }} aria-label={t.lightbox.next}>
             ›
           </button>
           <span className="lightbox__count">

@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { AiWorkflow, CoreFlow, DataModel, Verification } from './DetailSections.jsx'
+import { useLang } from '../i18n.jsx'
 
 export default function ProjectModal({ project, onClose, onZoom }) {
+  const { t: ui } = useLang()
+  const t = ui.modal
   const [tab, setTab] = useState(0)
 
   // ESC로 닫기 + 모달이 열린 동안 뒤 페이지 스크롤 막기
@@ -19,12 +22,12 @@ export default function ProjectModal({ project, onClose, onZoom }) {
   const group = p.features[tab]
 
   return (
-    <div className="modal" role="dialog" aria-modal="true" aria-label={`${p.name} 상세`} onClick={onClose}>
+    <div className="modal" role="dialog" aria-modal="true" aria-label={t.dialogLabel(p.name)} onClick={onClose}>
       <div
         className={`modal__panel ${p.device === 'phone' ? 'modal__panel--phone' : ''}`}
         onClick={(e) => e.stopPropagation()}
       >
-        <button type="button" className="modal__close" onClick={onClose} aria-label="닫기">
+        <button type="button" className="modal__close" onClick={onClose} aria-label={t.close}>
           ✕
         </button>
 
@@ -40,15 +43,15 @@ export default function ProjectModal({ project, onClose, onZoom }) {
           <p className="detail__summary">{p.summary}</p>
           <dl className="detail__facts">
             <div>
-              <dt>기간</dt>
+              <dt>{t.period}</dt>
               <dd>{p.period}</dd>
             </div>
             <div>
-              <dt>인원</dt>
+              <dt>{t.team}</dt>
               <dd>{p.team}</dd>
             </div>
             <div>
-              <dt>담당</dt>
+              <dt>{t.role}</dt>
               <dd>{p.myRole}</dd>
             </div>
           </dl>
@@ -95,7 +98,7 @@ export default function ProjectModal({ project, onClose, onZoom }) {
 
         <div className="detail__grid">
           <div>
-            <h3 className="detail__label">사용 기술</h3>
+            <h3 className="detail__label">{t.stack}</h3>
             <ul className="chips chips--sm">
               {p.stack.map((s) => (
                 <li key={s} className="chip">
@@ -105,7 +108,7 @@ export default function ProjectModal({ project, onClose, onZoom }) {
             </ul>
           </div>
           <div>
-            <h3 className="detail__label">맡은 역할</h3>
+            <h3 className="detail__label">{t.roles}</h3>
             {typeof p.roles[0] === 'string' ? (
               <ul className="detail__roles">
                 {p.roles.map((r) => (
@@ -175,10 +178,10 @@ export default function ProjectModal({ project, onClose, onZoom }) {
         {/* ERD */}
         {p.erd && (
           <section className="detail__section">
-            <h3 className="detail__title">ERD 설계</h3>
+            <h3 className="detail__title">{t.erd}</h3>
             <button type="button" className="erd" onClick={() => onZoom([p.erd.image], 0)}>
-              <img src={p.erd.image} alt="전체 ERD" loading="lazy" />
-              <span className="erd__hint">클릭해서 크게 보기</span>
+              <img src={p.erd.image} alt={t.erdAlt} loading="lazy" />
+              <span className="erd__hint">{t.zoomHint}</span>
             </button>
             {p.erd.caption && <p className="erd__caption">{p.erd.caption}</p>}
             <div className="erd__points">
@@ -200,16 +203,16 @@ export default function ProjectModal({ project, onClose, onZoom }) {
         {/* 트러블슈팅 */}
         {p.troubleshooting.length > 0 && (
           <section className="detail__section">
-            <h3 className="detail__title">트러블슈팅</h3>
+            <h3 className="detail__title">{t.troubleshooting}</h3>
             <div className="troubles">
-              {p.troubleshooting.map((t) => (
-                <article key={t.title} className="trouble">
-                  <h4>{t.title}</h4>
+              {p.troubleshooting.map((tr) => (
+                <article key={tr.title} className="trouble">
+                  <h4>{tr.title}</h4>
                   <ol className="trouble__steps">
-                    <li data-step="문제">{t.problem}</li>
-                    <li data-step="원인">{t.cause}</li>
-                    <li data-step="해결">{t.solution}</li>
-                    <li data-step="결과">{t.result}</li>
+                    <li data-step={t.steps[0]}>{tr.problem}</li>
+                    <li data-step={t.steps[1]}>{tr.cause}</li>
+                    <li data-step={t.steps[2]}>{tr.solution}</li>
+                    <li data-step={t.steps[3]}>{tr.result}</li>
                   </ol>
                 </article>
               ))}
@@ -222,7 +225,7 @@ export default function ProjectModal({ project, onClose, onZoom }) {
 
         {/* 화면별 구현 */}
         <section className="detail__section">
-          <h3 className="detail__title">화면별 구현</h3>
+          <h3 className="detail__title">{t.screens}</h3>
           <div className="tabs" role="tablist">
             {p.features.map((f, i) => (
               <button
@@ -265,7 +268,7 @@ export default function ProjectModal({ project, onClose, onZoom }) {
 
         {/* 회고 */}
         <section className="detail__section">
-          <h3 className="detail__title">회고</h3>
+          <h3 className="detail__title">{t.retrospective}</h3>
           {typeof p.retrospective === 'string' ? (
             <blockquote className="retro">{p.retrospective}</blockquote>
           ) : (

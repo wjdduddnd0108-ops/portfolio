@@ -1,7 +1,8 @@
 import Section from './Section.jsx'
-import { growth } from '../data/profile.js'
+import { useLang } from '../i18n.jsx'
 
 export default function Growth() {
+  const { growth } = useLang()
   const projectCols = growth.columns.slice(1)
   return (
     <Section id="growth" index="04" title={growth.title} tone="alt">
