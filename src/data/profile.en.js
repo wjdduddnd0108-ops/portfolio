@@ -7,7 +7,7 @@ export const profile = {
   headline: 'I think through what users need,\nthen carry it from design to implementation.',
   intro:
     'Before building a feature, I ask who will use it and for what purpose. In two team projects in a government-funded training program, I designed ERDs and built Spring Boot servers and React screens. I also built a workout logging app through AI-assisted development (Claude Code, Codex) and released it on the App Store.',
-  email: 'wjdduddnd0108@naver.com',
+  email: 'wjdduddnd0108@gmail.com',
   github: 'https://github.com/wjdduddnd0108-ops',
 }
 

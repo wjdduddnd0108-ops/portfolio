@@ -9,7 +9,7 @@ export const profile = {
   headline: '사용자의 필요를 고민하고,\n설계부터 구현까지 연결하는 개발자',
   intro:
     '기능을 만들기 전에 누가, 어떤 목적으로 쓰는지 먼저 고민합니다. 국비 과정의 두 팀 프로젝트에서 ERD 설계부터 Spring Boot 서버와 React 화면까지 구현했고, 운동 기록 앱을 직접 개발해 App Store에 출시했습니다.',
-  email: 'wjdduddnd0108@naver.com',
+  email: 'wjdduddnd0108@gmail.com',
   github: 'https://github.com/wjdduddnd0108-ops',
 }
 
